@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: healthcare-api
+  namespace: healthcare-api
+  labels:
+    app: healthcare-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: healthcare-api
+  template:
+    metadata:
+      labels:
+        app: healthcare-api
+    spec:
+      containers:
+      - name: healthcare-api
+        image: healthcare-api:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DATABASE_USER
+          valueFrom:
+            secretKeyRef:
+              name: healthcare-api-secrets
+              key: DATABASE_USER
+        - name: DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: healthcare-api-secrets
+              key: DATABASE_PASSWORD
+        - name: DATABASE_URL
+          value: "postgresql://$(DATABASE_USER):$(DATABASE_PASSWORD)@postgres-service:5432/ascertain"
+        - name: HF_API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: healthcare-api-secrets
+              key: HF_API_TOKEN
+        - name: HF_MODEL_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: healthcare-api-config
+              key: HF_MODEL_NAME
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: healthcare-api-config
+              key: LOG_LEVEL
+        - name: LOG_FORMAT
+          valueFrom:
+            configMapKeyRef:
+              name: healthcare-api-config
+              key: LOG_FORMAT
+        - name: DISABLE_AI_MODEL
+          valueFrom:
+            configMapKeyRef:
+              name: healthcare-api-config
+              key: DISABLE_AI_MODEL
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "250m"
+          limits:
+            memory: "4Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3

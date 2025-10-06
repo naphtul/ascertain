@@ -1,0 +1,11 @@
+[flake8]
+max-line-length = 120
+max-complexity = 18
+select = B,C,E,F,W,T4,B9
+ignore = W503
+exclude = .git,__pycache__,venv
+per-file-ignores =
+    # Ignore line length for test files
+    tests/*.py: E501
+    # Ignore line length for migration files
+    */migrations/*.py: E501

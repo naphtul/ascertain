@@ -1,0 +1,54 @@
+[tool.poetry]
+name = "ascertain"
+version = "0.1.0"
+description = "Healthcare Data Processing API"
+authors = ["Naphtali Gilead <naphtul@gmail.com>"]
+readme = "README.md"
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = ">=3.13,<3.14"
+fastapi = "^0.118.0"
+uvicorn = {extras = ["standard"], version = "^0.37.0"}
+sqlalchemy = "^2.0.0"
+alembic = "^1.16.0"
+psycopg2-binary = "^2.9.10"
+pydantic = "^2.11.10"
+pydantic-settings = "^2.11.0"
+python-multipart = "^0.0.20"
+python-jose = {extras = ["cryptography"], version = "^3.5.0"}
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+structlog = "^25.4.0"
+transformers = "^4.57.0"
+torch = "^2.8.0"
+python-dateutil = "^2.9.0.post0"
+prometheus-client = "^0.23.1"
+prometheus-fastapi-instrumentator = "^7.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.0"
+pytest-asyncio = "^1.2.0"
+pytest-cov = "^5.0.0"
+httpx = "^0.28.0"
+black = "^25.9.0"
+flake8 = "^7.3.0"
+mypy = "^1.18.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 120
+target-version = ['py313']
+
+[tool.flake8]
+max-line-length = 120
+max-complexity = 18
+select = ["B", "C", "E", "F", "W", "T4", "B9"]
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

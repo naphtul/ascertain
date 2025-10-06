@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: healthcare-api-config
+  namespace: healthcare-api
+data:
+  # Note: DATABASE_USER and DATABASE_PASSWORD should be pulled from secrets in deployment
+  # This DATABASE_URL is constructed in the deployment using secretKeyRef
+  DATABASE_ECHO: "false"
+  HF_MODEL_NAME: "google/flan-t5-base"
+  DISABLE_AI_MODEL: "true"
+  LOG_LEVEL: "INFO"
+  LOG_FORMAT: "json"

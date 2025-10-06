@@ -1,0 +1,113 @@
+### List Patients
+GET http://127.0.0.1:8000/api/v1/patients
+accept: application/json
+
+### List Patients with Search
+GET http://127.0.0.1:8000/api/v1/patients?search=Nap&limit=10
+accept: application/json
+
+### List Patients with Sorting
+GET http://127.0.0.1:8000/api/v1/patients?sort=last_name:asc&limit=2
+accept: application/json
+
+### List Patients with Pagination
+GET http://127.0.0.1:8000/api/v1/patients?limit=2&cursor=eyJpZCI6ICJjMDI0ODY2ZS04Yjc3LTQ5MzEtYjZkZS1iNTg0OTIxNjljY2IifQ==
+accept: application/json
+
+### Get Patient by ID
+GET http://127.0.0.1:8000/api/v1/patients/7c96215f-6c2b-4aad-8e1e-033ad3aab3c0
+accept: application/json
+
+### Create Patient
+POST http://127.0.0.1:8000/api/v1/patients
+accept: application/json
+Content-Type: application/json
+
+{
+  "medical_record_number": "MRN0017",
+  "first_name": "John",
+  "last_name": "Smith",
+  "date_of_birth": "1980-01-15",
+  "sex": "M",
+  "phone_number": "555-1234",
+  "email": "john.smith@example.com",
+  "address": "123 Main St, City, State 12345"
+}
+
+### Update Patient
+PUT http://127.0.0.1:8000/api/v1/patients/7c96215f-6c2b-4aad-8e1e-033ad3aab3c0
+accept: application/json
+Content-Type: application/json
+
+{
+  "last_name": "Gile",
+  "weight_kg": 74.9
+}
+
+### Delete Patient
+DELETE http://127.0.0.1:8000/api/v1/patients/c10c1700-98ac-40f5-a0c3-ae9c67d542f0
+accept: application/json
+
+### List Patient Notes
+GET http://127.0.0.1:8000/api/v1/patients/7c96215f-6c2b-4aad-8e1e-033ad3aab3c0/notes
+accept: application/json
+
+### Create Note
+POST http://127.0.0.1:8000/api/v1/patients/7c96215f-6c2b-4aad-8e1e-033ad3aab3c0/notes
+accept: application/json
+Content-Type: application/json
+
+{
+  "note_type": "follow_up",
+  "content": "SOAP Note - Encounter Date: 2025-08-15 (Follow-Up Visit)\nPatient: MRN001\n\nS: Pt returns for follow-up on cholesterol, as planned in prior physical. Labs drawn on previous encounter indicating elevated LDL (165 mg/dL), mildly reduced HDL (38 mg/dL), triglycerides at upper normal limits (145 mg/dL). Pt admits difficulty adhering strictly to suggested dietary changes, but did slightly increase physical activity. Denies chest discomfort, palpitations, SOB, orthopnea, or PND.\n\nO:\nVitals today:\nBP: 134/84 mmHg\nHR: 78 bpm\nWeight stable at 192 lbs\nPhysical Exam unchanged from last assessment, no new findings.\n\nReview of labs (drawn on 2023-10-26):\nLDL cholesterol elevated at 165 mg/dL (desirable <100 mg/dL)\nHDL low at 38 mg/dL (desired >40 mg/dL)\nTriglycerides borderline at 145 mg/dL (normal <150 mg/dL)\nNo indications of DM, liver or kidney dysfunction observed on CMP results.\n\nA:\nHyperlipidemia\nOverweight status, decreased HDL\nStable vitals, no acute distress or cardiovascular symptoms\n\nP:\nInitiate atorvastatin 20 mg PO daily qHS; discussed risks/benefits with pt\nPt advised again regarding diet and lifestyle modifications\nRecommend continued aerobic exercise (at least 4 sessions/week, moderate intensity, 30-40 mins per session)\nRepeat lipid panel, LFTs after 3 months of statin therapy initiation\nReturn for follow-up in 3 months or earlier if any adverse reaction occurs.\n\nPrescription Note:\nAtorvastatin 20mg tab Disp: #90 (ninety) tabs Sig: 1 tablet PO daily at bedtime Refills: 3\n\nSigned:\nDr. Mark Reynolds, MD\nInternal Medicine",
+  "encounter_date": "2024-03-15T14:30:00",
+  "signed_by": "Dr. Mark Reynolds",
+  "signed_by_credentials": "MD",
+  "department": "Internal Medicine",
+  "chief_complaint": "Follow-up for elevated cholesterol",
+  "diagnoses": [
+    "Hyperlipidemia",
+    "Overweight"
+  ],
+  "medications_prescribed": {
+    "atorvastatin": {
+      "dose": "20mg",
+      "frequency": "once daily at bedtime",
+      "refills": 3
+    }
+  },
+  "follow_up_instructions": "Return in 3 months for lipid panel and LFTs"
+}
+
+### Get Note by ID
+GET http://127.0.0.1:8000/api/v1/patients/7c96215f-6c2b-4aad-8e1e-033ad3aab3c0/notes/dfdeed29-8ccc-4cba-8dba-45e62d4cfb29
+accept: application/json
+
+### Delete Note
+DELETE http://127.0.0.1:8000/api/v1/patients/7c96215f-6c2b-4aad-8e1e-033ad3aab3c0/notes/8c71fc28-aba9-4a25-a240-f6a263ac3755
+accept: application/json
+
+### Generate Patient Summary (GET)
+GET http://127.0.0.1:8000/api/v1/patients/7c96215f-6c2b-4aad-8e1e-033ad3aab3c0/summary?audience=clinical&include_vitals=true&include_medications=true&include_diagnoses=true
+accept: application/json
+
+### Generate Patient Summary for Family
+GET http://127.0.0.1:8000/api/v1/patients/7c96215f-6c2b-4aad-8e1e-033ad3aab3c0/summary?audience=family
+accept: application/json
+
+### Generate Custom Patient Summary (POST)
+POST http://127.0.0.1:8000/api/v1/patients/7c96215f-6c2b-4aad-8e1e-033ad3aab3c0/summary
+accept: application/json
+Content-Type: application/json
+
+{
+  "audience": "specialist",
+  "include_vitals": true,
+  "include_medications": true,
+  "include_diagnoses": true,
+  "max_length": 1000
+}
+
+### Get OpenAPI Spec
+GET http://127.0.0.1:8000/openapi.json
+accept: application/json

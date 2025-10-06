@@ -1,0 +1,41 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: init-db
+  namespace: healthcare-api
+spec:
+  template:
+    spec:
+      containers:
+      - name: init-db
+        image: healthcare-api:latest
+        imagePullPolicy: Never
+        command: ["python", "init_db.py"]
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: healthcare-api-config
+              key: DATABASE_URL
+        - name: HF_API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: healthcare-api-secrets
+              key: HF_API_TOKEN
+        - name: HF_MODEL_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: healthcare-api-config
+              key: HF_MODEL_NAME
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: healthcare-api-config
+              key: LOG_LEVEL
+        - name: LOG_FORMAT
+          valueFrom:
+            configMapKeyRef:
+              name: healthcare-api-config
+              key: LOG_FORMAT
+      restartPolicy: Never
+  backoffLimit: 3

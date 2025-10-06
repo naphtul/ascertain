@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-healthcare
+  namespace: healthcare-api
+data:
+  healthcare-dashboard.json: |
+    {
+      "dashboard": {
+        "title": "Healthcare API - Comprehensive Monitoring",
+        "tags": ["healthcare", "fastapi", "api"],
+        "timezone": "browser",
+        "editable": true,
+        "graphTooltip": 1,
+        "time": {
+          "from": "now-1h",
+          "to": "now"
+        },
+        "refresh": "30s",
+        "rows": [],
+        "panels": []
+      }
+    }
